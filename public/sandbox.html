@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <script>
+      const methods = ['log', 'warn', 'error', 'info'];
+      methods.forEach((method) => {
+        console[method] = (...args) => {
+          parent.postMessage(
+            {
+              type: 'console',
+              method,
+              args: args.map((a) => {
+                try {
+                  return typeof a === 'object'
+                    ? JSON.stringify(a, null, 2)
+                    : String(a);
+                } catch {
+                  return String(a);
+                }
+              }),
+            },
+            '*',
+          );
+        };
+      });
+
+      window.onerror = (msg) => {
+        parent.postMessage(
+          { type: 'console', method: 'error', args: [String(msg)] },
+          '*',
+        );
+      };
+
+      window.addEventListener('unhandledrejection', (e) => {
+        parent.postMessage(
+          { type: 'console', method: 'error', args: [String(e.reason)] },
+          '*',
+        );
+      });
+
+      window.addEventListener('message', async (e) => {
+        if (e.data?.type === 'execute') {
+          try {
+            const fn = new Function(e.data.code);
+            fn();
+          } catch (err) {
+            console.error(String(err));
+          }
+          parent.postMessage({ type: 'done' }, '*');
+        }
+      });
+    </script>
+  </body>
+</html>
