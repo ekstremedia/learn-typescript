@@ -9,6 +9,8 @@ An interactive TypeScript learning platform with live code playgrounds. Each les
 - **Real type checking** — the TypeScript compiler runs in the browser and reports type errors as warnings
 - **Sandboxed execution** — code runs in a sandboxed iframe with console output captured via postMessage
 - **Resizable split pane** — drag to resize the editor and output panels
+- **Progress tracking** — completed lessons are saved in localStorage with checkmarks in the sidebar
+- **Keyboard shortcuts** — Ctrl/Cmd+Enter to run code
 - **Hash-based routing** — works on GitHub Pages with no server configuration
 
 ## Getting Started
@@ -56,9 +58,19 @@ src/
 │   ├── output-panel.ts     # Console output display
 │   ├── split-pane.ts       # Resizable split layout
 │   └── playground.ts       # Editor + output + run/reset
+├── progress.ts             # localStorage progress tracking
 └── chapters/
     ├── index.ts            # Chapter registry
-    └── _demo.ts            # Demo chapter
+    ├── _demo.ts            # Getting Started
+    ├── interfaces.ts       # Interfaces & Type Aliases
+    ├── functions.ts        # Functions
+    ├── unions.ts           # Union & Intersection Types
+    ├── narrowing.ts        # Type Narrowing
+    ├── generics.ts         # Generics
+    ├── utility-types.ts    # Utility Types
+    ├── classes.ts          # Classes
+    ├── modules.ts          # Modules
+    └── async.ts            # Async/Await
 ```
 
 ## Adding Content

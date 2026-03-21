@@ -4,8 +4,13 @@ import { createOutputPanel } from './output-panel.ts';
 import { createSplitPane } from './split-pane.ts';
 import { createExecutor } from '../sandbox/executor.ts';
 import { transpile, typeCheck } from '../sandbox/transpiler.ts';
+import { markCompleted } from '../progress.ts';
 
-export function createPlayground(initialCode: string): ComponentHandle {
+export function createPlayground(
+  initialCode: string,
+  chapterId?: string,
+  pageId?: string,
+): ComponentHandle {
   const container = document.createElement('div');
   container.className = 'playground';
 
@@ -15,6 +20,7 @@ export function createPlayground(initialCode: string): ComponentHandle {
   const runBtn = document.createElement('button');
   runBtn.textContent = 'Run';
   runBtn.className = 'btn btn-run';
+  runBtn.title = 'Run code (Ctrl+Enter)';
 
   const resetBtn = document.createElement('button');
   resetBtn.textContent = 'Reset';
@@ -36,6 +42,9 @@ export function createPlayground(initialCode: string): ComponentHandle {
     () => {
       runBtn.disabled = false;
       runBtn.textContent = 'Run';
+      if (chapterId && pageId) {
+        markCompleted(chapterId, pageId);
+      }
     },
   );
 
@@ -71,8 +80,16 @@ export function createPlayground(initialCode: string): ComponentHandle {
     outputPanel.clear();
   }
 
+  function handleKeydown(e: KeyboardEvent) {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      run();
+    }
+  }
+
   runBtn.addEventListener('click', run);
   resetBtn.addEventListener('click', reset);
+  container.addEventListener('keydown', handleKeydown);
 
   container.append(toolbar, splitPane.element);
 
@@ -81,6 +98,7 @@ export function createPlayground(initialCode: string): ComponentHandle {
     destroy() {
       runBtn.removeEventListener('click', run);
       resetBtn.removeEventListener('click', reset);
+      container.removeEventListener('keydown', handleKeydown);
       executor.destroy();
       editor.destroy();
       outputPanel.destroy();

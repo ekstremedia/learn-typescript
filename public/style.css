@@ -323,6 +323,23 @@ body {
   color: var(--info);
 }
 
+/* Page Navigation */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+/* Completed checkmark */
+.completed {
+  color: var(--success);
+  font-weight: 600;
+  font-size: 13px;
+}
+
 /* Mobile */
 @media (max-width: 768px) {
   .sidebar {
